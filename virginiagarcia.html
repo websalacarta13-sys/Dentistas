@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Dental Virginia García Sánchez | Salamanca - Odontología de Excelencia</title>
+    <meta name="description" content="Clínica Dental Virginia García Sánchez en Salamanca. 4.9/5 estrellas con 406 opiniones. Odontología general, estética dental, implantes, ortodoncia invisible. C. de las Eras, 13. ¡Pide cita!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a5276;
+            --primary-light: #2980b9;
+            --accent: #e74c3c;
+            --accent-light: #ec7063;
+            --text: #2c3e50;
+            --text-light: #5d6d7e;
+            --bg: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+            --dental-blue: #3498db;
+            --dental-teal: #1abc9c;
+            --dental-white: #ecf0f1;
+            --gold: #f1c40f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.8rem 5%;
+            background: rgba(255,255,255,0.98);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "🦷";
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--dental-blue);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            height: 90vh;
+            min-height: 600px;
+            background: linear-gradient(135deg, rgba(26,82,118,0.9), rgba(52,152,219,0.85)), 
+                        url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1920');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero-location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--dental-blue);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(52,152,219,0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52,152,219,0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* Info Bar */
+        .info-bar {
+            background: var(--primary);
+            color: var(--white);
+            padding: 2rem 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .info-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            color: var(--dental-blue);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+            margin: 0 -5%;
+            padding: 5rem 5%;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--dental-blue);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .about-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .features-list li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--dental-blue);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--bg);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .service-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+
+        .service-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--dental-blue);
+            color: var(--white);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .service-badge.popular {
+            background: var(--accent);
+        }
+
+        .service-content {
+            padding: 2rem;
+        }
+
+        .service-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Why Choose Us Section */
+        .why-us-section {
+            background: var(--primary);
+            color: var(--white);
+            margin: 0 -5%;
+            padding: 5rem 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-us-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .why-us-section .section-title {
+            color: var(--white);
+        }
+
+        .why-us-section .section-subtitle {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .why-us-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .why-us-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #85c1e9;
+        }
+
+        .why-us-item {
+            margin-bottom: 1.8rem;
+            padding-bottom: 1.8rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .why-us-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .why-us-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .why-us-item h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .why-us-item p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            background: var(--white);
+            margin: 0 -5%;
+            padding: 5rem 5%;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(26,82,118,0.9), transparent);
+            padding: 2rem 1.5rem 1.5rem;
+            color: var(--white);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: var(--bg);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            position: relative;
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-size: 4rem;
+            color: var(--dental-blue);
+            opacity: 0.3;
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .review-info h4 {
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .review-info span {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .review-platform {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .rating-badge {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* Location Section */
+        .location {
+            background: var(--white);
+            margin: 0 -5%;
+            padding: 5rem 5%;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .location-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+
+        .location-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .location-icon {
+            font-size: 1.5rem;
+            color: var(--dental-blue);
+        }
+
+        .location-text h4 {
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .location-text p {
+            color: var(--text-light);
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+            height: 400px;
+            background: var(--bg);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Team Section */
+        .team {
+            background: var(--bg);
+            margin: 0 -5%;
+            padding: 5rem 5%;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--dental-blue), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .team-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            color: var(--dental-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #85c1e9;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            line-height: 1.8;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #85c1e9;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--dental-blue);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .about-grid,
+            .location-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .why-us-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+
+        .trust-badge span {
+            font-size: 1.2rem;
+        }
+
+        /* Highlight box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(52,152,219,0.1), rgba(52,152,219,0.05));
+            border-left: 4px solid var(--dental-blue);
+            padding: 1.5rem;
+            border-radius: 0 15px 15px 0;
+            margin: 2rem 0;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Emergency Badge */
+        .emergency-badge {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(231,76,60,0.4);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(231,76,60,0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(231,76,60,0); }
+            100% { box-shadow: 0 0 0 0 rgba(231,76,60,0); }
+        }
+
+        .emergency-badge:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Clínica Dental Virginia García</a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#clinica">La Clínica</a></li>
+                <li><a href="#tratamientos">Tratamientos</a></li>
+                <li><a href="#equipo">Equipo</a></li>
+                <li><a href="#instalaciones">Instalaciones</a></li>
+                <li><a href="#opiniones">Opiniones</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <span class="hero-badge">⭐ 4.9/5 en Google (406 opiniones)</span>
+            <h1>Clínica Dental Virginia García Sánchez</h1>
+            <p class="hero-subtitle">Odontología de excelencia con trato humano y cercano en el corazón de Salamanca</p>
+            <div class="hero-location">
+                <span>📍</span>
+                <span>C. de las Eras, 13 - 37005 Salamanca</span>
+            </div>
+            <div class="cta-buttons">
+                <a href="tel:+34923100267" class="btn btn-primary">📞 Llamar Ahora</a>
+                <a href="https://wa.me/34923100267" class="btn btn-secondary">💬 WhatsApp</a>
+            </div>
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <span>🏆</span>
+                    <span>Top Dentistas Salamanca</span>
+                </div>
+                <div class="trust-badge">
+                    <span>👩‍⚕️</span>
+                    <span>Dr.ª Virginia García</span>
+                </div>
+                <div class="trust-badge">
+                    <span>🦷</span>
+                    <span>Urgencias Dentales</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Bar -->
+    <div class="info-bar">
+        <div class="info-container">
+            <div class="info-item">
+                <span class="info-icon">🕐</span>
+                <span class="info-label">Horario</span>
+                <span class="info-value">Lun-Vie: 10:00 - 20:00</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">📞</span>
+                <span class="info-label">Teléfono</span>
+                <span class="info-value">923 10 02 67</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">📍</span>
+                <span class="info-label">Ubicación</span>
+                <span class="info-value">C. de las Eras, 13</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">⭐</span>
+                <span class="info-label">Valoración</span>
+                <span class="info-value">4.9/5 (406 reseñas)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about" id="clinica">
+        <div class="about-grid">
+            <div class="about-image fade-in">
+                <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=800" alt="Clínica Dental Virginia García Sánchez - Sala de espera moderna">
+            </div>
+            <div class="about-content fade-in">
+                <span class="section-tag">Nuestra Clínica</span>
+                <h3>Excelencia Odontológica con Trato Humano</h3>
+                <p>La Clínica Dental Virginia García Sánchez es un referente en odontología de calidad en Salamanca. Ubicada en la Calle de las Eras, 13, nuestra clínica combina la más alta tecnología dental con un trato cercano y personalizado que nos ha valido la confianza de cientos de pacientes.</p>
+                <p>La Dra. Virginia García Sánchez lidera un equipo de profesionales comprometidos con tu salud bucodental. Nos especializamos en crear experiencias positivas, especialmente para quienes sufren de miedo al dentista, convirtiendo cada visita en un momento agradable.</p>
+                
+                <div class="highlight-box">
+                    <p>🦷 <strong>¿Sabías que...</strong> muchos de nuestros pacientes nos encontraron por recomendación y ahora son ellos quienes recomiendan a otros? La confianza es nuestro mejor aval.</p>
+                </div>
+
+                <ul class="features-list">
+                    <li>Más de 15 años de experiencia en odontología</li>
+                    <li>Tecnología dental de última generación</li>
+                    <li>Especialistas en pacientes con fobia dental</li>
+                    <li>Tratamientos personalizados y sin prisas</li>
+                    <li>Seguimiento post-tratamiento incluido</li>
+                    <li>Financiación flexible disponible</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="tratamientos">
+        <div class="section-header fade-in">
+            <span class="section-tag">Nuestros Servicios</span>
+            <h2 class="section-title">Tratamientos Dentales</h2>
+            <p class="section-subtitle">Soluciones completas para tu salud bucodental con los mejores resultados</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600" alt="Odontología General">
+                    <span class="service-badge">Básico</span>
+                </div>
+                <div class="service-content">
+                    <h3>Odontología General</h3>
+                    <p>Revisiones periódicas, limpiezas dentales profesionales, empastes estéticos, tratamientos de caries y prevención de enfermedades bucodentales.</p>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600" alt="Estética Dental">
+                    <span class="service-badge popular">Popular</span>
+                </div>
+                <div class="service-content">
+                    <h3>Estética Dental</h3>
+                    <p>Blanqueamiento dental profesional, carillas de porcelana, reconstrucciones estéticas. Consigue la sonrisa que siempre has deseado con resultados naturales.</p>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=600" alt="Implantes Dentales">
+                    <span class="service-badge">Alta Calidad</span>
+                </div>
+                <div class="service-content">
+                    <h3>Implantes Dentales</h3>
+                    <p>Recupera tu sonrisa con implantes de titanio de máxima calidad. Cirugía guiada por ordenador para máxima precisión y mínima invasividad.</p>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1445527815219-ecbfec67492e?w=600" alt="Ortodoncia">
+                </div>
+                <div class="service-content">
+                    <h3>Ortodoncia Invisible</h3>
+                    <p>Alineadores transparentes Invisalign y brackets estéticos para adultos y niños. Corrige la posición de tus dientes de forma discreta y cómoda.</p>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600" alt="Endodoncia">
+                </div>
+                <div class="service-content">
+                    <h3>Endodoncia</h3>
+                    <p>Tratamiento de conductos con técnicas avanzadas y mínimo dolor. Salvamos dientes que parecían perdidos con la máxima delicadeza.</p>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-image">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600" alt="Odontopediatría">
+                </div>
+                <div class="service-content">
+                    <h3>Odontopediatría</h3>
+                    <p>Especialistas en dentistas para niños. Ambiente divertido y relajado para que los más pequeños pierdan el miedo al dentista desde la primera visita.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-us-section" id="por-que-nosotros">
+        <div class="section-header fade-in">
+            <span class="section-tag" style="color: #85c1e9;">¿Por Qué Elegirnos?</span>
+            <h2 class="section-title">La Diferencia Virginia García</h2>
+            <p class="section-subtitle">Lo que nos hace únicos en Salamanca</p>
+        </div>
+
+        <div class="why-us-grid">
+            <div class="why-us-card fade-in">
+                <h3>👨‍👩‍👧‍👦 Trato Familiar</h3>
+                
+                <div class="why-us-item">
+                    <div class="why-us-item-header">
+                        <h4>Pacientes de 3 generaciones</h4>
+                    </div>
+                    <p>Atendemos a abuelos, padres y nietos. Muchas familias de Salamanca confían en nosotros desde hace más de 15 años.</p>
+                </div>
+                
+                <div class="why-us-item">
+                    <div class="why-us-item-header">
+                        <h4>Especialistas en niños</h4>
+                    </div>
+                    <p>Los niños salen encantados de nuestra clínica. Virginia tiene una dulzura especial que les transmite confianza y seguridad.</p>
+                </div>
+                
+                <div class="why-us-item">
+                    <div class="why-us-item-header">
+                        <h4>Sin miedo al dentista</h4>
+                    </div>
+                    <p>Hemos convertido a pacientes fóbicos en clientes habituales. Nuestro trato cercano y delicado marca la diferencia.</p>
+                </div>
+            </div>
+
+            <div class="why-us-card fade-in">
+                <h3>⚡ Excelencia Profesional</h3>
+                
+                <div class="why-us-item">
+                    <div class="why-us-item-header">
+                        <h4>Disponibilidad total</h4>
+                    </div>
+                    <p>Sacamos hueco para urgencias el mismo día, incluso fuera de horario. Tu salud dental es nuestra prioridad.</p>
+                </div>
+                
+                <div class="why-us-item">
+                    <div class="why-us-item-header">
+                        <h4>Seguimiento continuo</h4>
+                    </div>
+                    <p>No te abandonamos tras el tratamiento. Llamamos para ver cómo estás y resolvemos dudas incluso en fines de semana.</p>
+                </div>
+                
+                <div class="why-us-item">
+                    <div class="why-us-item-header">
+                        <h4>Honestidad garantizada</h4>
+                    </div>
+                    <p>Jamás un tratamiento de más por cobrarlo. Diagnósticos honestos y presupuestos claros desde el primer momento.</p>
+                </div>
+            </div>
+
+            <div class="why-us-card fade-in">
+                <h3>🏆 Resultados Garantizados</h3>
+                
+                <div class="why-us-item">
+                    <div class="why-us-item-header">
+                        <h4>Reconstrucciones perfectas</h4>
+                    </div>
+                    <p>"Ha quedado como si fuera mi diente original" es la frase que más escuchamos de nuestros pacientes satisfechos.</p>
+                </div>
+                
+                <div class="why-us-item">
+                    <div class="why-us-item-header">
+                        <h4>Tecnología avanzada</h4>
+                    </div>
+                    <p>Material e instalaciones de alta calidad para tratamientos precisos, rápidos y con mínima molestia.</p>
+                </div>
+                
+                <div class="why-us-item">
+                    <div class="why-us-item-header">
+                        <h4>4.9/5 estrellas reales</h4>
+                    </div>
+                    <p>Más de 400 opiniones auténticas en Google Maps avalan nuestra profesionalidad y trato excepcional.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="equipo">
+        <div class="section-header fade-in">
+            <span class="section-tag">Nuestro Equipo</span>
+            <h2 class="section-title">Profesionales de Confianza</h2>
+            <p class="section-subtitle">Un equipo humano excepcional a tu servicio</p>
+        </div>
+
+        <div class="team-grid">
+            <div class="team-card fade-in">
+                <div class="team-avatar">V</div>
+                <h3>Dra. Virginia García Sánchez</h3>
+                <div class="team-role">Directora Médica</div>
+                <p>Odontóloga con más de 15 años de experiencia. Especialista en estética dental y odontopediatría. Su trato cercano y profesionalidad la convierten en la dentista de confianza de cientos de familias salmantinas.</p>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-avatar">P</div>
+                <h3>Dra. Pul</h3>
+                <div class="team-role">Odontóloga</div>
+                <p>Excelente profesional que complementa al equipo con su delicadeza y precisión. Especialista en tratamientos conservadores y endodoncia. Los pacientes destacan su amabilidad y profesionalidad.</p>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-avatar">S</div>
+                <h3>Samer</h3>
+                <div class="team-role">Equipo de Apoyo</div>
+                <p>Profesional dedicado al cuidado del paciente y asistencia en tratamientos. Su trato cercano y atención al detalle hacen que cada visita sea una experiencia positiva.</p>
+            </div>
+
+            <div class="team-card fade-in">
+                <div class="team-avatar">E</div>
+                <h3>Equipo Completo</h3>
+                <div class="team-role">Asistentes y Administración</div>
+                <p>Contamos con un equipo coordinado de asistentes dentales y personal administrativo que garantiza una experiencia fluida desde que llamas hasta tu última revisión.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="instalaciones">
+        <div class="section-header fade-in">
+            <span class="section-tag">Nuestras Instalaciones</span>
+            <h2 class="section-title">Galería</h2>
+            <p class="section-subtitle">Instalaciones modernas y acogedoras en el centro de Salamanca</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600" alt="Sala de espera moderna">
+                <div class="gallery-overlay">
+                    <h4>Sala de Espera</h4>
+                    <p>Ambiente relajante y confortable</p>
+                </div>
+            </div>
+
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600" alt="Gabinete dental equipado">
+                <div class="gallery-overlay">
+                    <h4>Gabinete Dental</h4>
+                    <p>Tecnología de última generación</p>
+                </div>
+            </div>
+
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=600" alt="Zona de esterilización">
+                <div class="gallery-overlay">
+                    <h4>Zona de Esterilización</h4>
+                    <p>Máximas medidas de higiene</p>
+                </div>
+            </div>
+
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=600" alt="Recepción acogedora">
+                <div class="gallery-overlay">
+                    <h4>Recepción</h4>
+                    <p>Atención personalizada</p>
+                </div>
+            </div>
+
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600" alt="Equipo dental avanzado">
+                <div class="gallery-overlay">
+                    <h4>Equipo Especializado</h4>
+                    <p>Instrumental de precisión</p>
+                </div>
+            </div>
+
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1445527815219-ecbfec67492e?w=600" alt="Zona infantil">
+                <div class="gallery-overlay">
+                    <h4>Zona Infantil</h4>
+                    <p>Especialmente diseñada para niños</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="opiniones">
+        <div class="section-header fade-in">
+            <span class="section-tag">Opiniones de Pacientes</span>
+            <h2 class="section-title">¿Qué dicen nuestros pacientes?</h2>
+            <p class="section-subtitle">Valoración 4.9/5 estrellas en Google Maps (406 opiniones reales)</p>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card fade-in">
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">Estoy muy muy contenta con todo el equipo. Profesionales, cariñosos, cercanos y prácticos. Enseguida te dan solución a tus problemas. Llevo dos meses y tanto a mi padre como a mí, nos han atendido enseguida, dejándote con una profunda certeza de que estás en muy buenas manos.</p>
+                <div class="review-author">
+                    <div class="review-avatar">B</div>
+                    <div class="review-info">
+                        <h4>Beatriz M.</h4>
+                        <span>Paciente habitual</span>
+                    </div>
+                </div>
+                <div class="review-platform">
+                    <span>Google Maps</span>
+                    <span class="rating-badge">5.0</span>
+                </div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">Virginia es un amor y trata con una dulzura a los niños que me encanta. Mi hija y mi hijo salen encantados cada vez que van. Super profesional, amable y muy cariñosa. Encantadas mis niñas y yo!!!</p>
+                <div class="review-author">
+                    <div class="review-avatar">N</div>
+                    <div class="review-info">
+                        <h4>Nuria V.</h4>
+                        <span>Madre de familia</span>
+                    </div>
+                </div>
+                <div class="review-platform">
+                    <span>Google Maps</span>
+                    <span class="rating-badge">5.0</span>
+                </div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">Ya conocía a Virginia de modo personal pero ha sido buenísima la experiencia de modo profesional. Un trato agradable, un trabajo impecable. Me hizo una reconstrucción y ha quedado como si fuera mi diente original. Si lees esta reseña y buscas dentista no busques más.</p>
+                <div class="review-author">
+                    <div class="review-avatar">P</div>
+                    <div class="review-info">
+                        <h4>Patricia C.</h4>
+                        <span>Estética Dental</span>
+                    </div>
+                </div>
+                <div class="review-platform">
+                    <span>Google Maps</span>
+                    <span class="rating-badge">5.0</span>
+                </div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">No puedo estar más contenta con el trato, el cariño y la amabilidad de Virginia y el resto de su equipo. Jamás un tratamiento de más por cobrarlo, jamás una falta de empatía. Es un amor de persona, tan necesario cuando uno tiene miedo al dentista. Le recomiendo 100%.</p>
+                <div class="review-author">
+                    <div class="review-avatar">G</div>
+                    <div class="review-info">
+                        <h4>Gema P.</h4>
+                        <span>Paciente con fobia dental</span>
+                    </div>
+                </div>
+                <div class="review-platform">
+                    <span>Google Maps</span>
+                    <span class="rating-badge">5.0</span>
+                </div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">Hace años que Virginia cuida de mi salud dental y de la de mis hijos y no podría estar más contenta: su trato no puede ser más humano y cercano, está disponible en caso de urgencia, continuamente pendiente y con una paciencia infinita con los niños...</p>
+                <div class="review-author">
+                    <div class="review-avatar">A</div>
+                    <div class="review-info">
+                        <h4>Ana María S.</h4>
+                        <span>3 generaciones de pacientes</span>
+                    </div>
+                </div>
+                <div class="review-platform">
+                    <span>Google Maps</span>
+                    <span class="rating-badge">5.0</span>
+                </div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p class="review-text">Después de recorrer varios profesionales, por fin di con las adecuadas. Grandes profesionales en cada área trabajada, trato exquisito tanto con los adultos como con mis hijos. Mis hijos encantados de volver. Clínica cuidada al detalle.</p>
+                <div class="review-author">
+                    <div class="review-avatar">Ó</div>
+                    <div class="review-info">
+                        <h4>Óscar C.</h4>
+                        <span>Familia completa</span>
+                    </div>
+                </div>
+                <div class="review-platform">
+                    <span>Google Maps</span>
+                    <span class="rating-badge">5.0</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location" id="ubicacion">
+        <div class="location-grid">
+            <div class="location-info fade-in">
+                <span class="section-tag">Dónde Estamos</span>
+                <h3>Visítanos en Salamanca</h3>
+                
+                <div class="location-detail">
+                    <span class="location-icon">📍</span>
+                    <div class="location-text">
+                        <h4>Dirección</h4>
+                        <p>C. de las Eras, 13<br>37005 Salamanca, Castilla y León</p>
+                    </div>
+                </div>
+
+                <div class="location-detail">
+                    <span class="location-icon">🕐</span>
+                    <div class="location-text">
+                        <h4>Horario</h4>
+                        <p>Lunes a Viernes: 10:00 - 20:00<br>Sábados y Domingos: Cerrado<br>⚠️ Urgencias: Disponibilidad 24h</p>
+                    </div>
+                </div>
+
+                <div class="location-detail">
+                    <span class="location-icon">📞</span>
+                    <div class="location-text">
+                        <h4>Contacto</h4>
+                        <p>Tel: 923 10 02 67<br>WhatsApp disponible<br>Cita previa recomendada</p>
+                    </div>
+                </div>
+
+                <div class="location-detail">
+                    <span class="location-icon">♿</span>
+                    <div class="location-text">
+                        <h4>Accesibilidad</h4>
+                        <p>Acceso para sillas de ruedas<br>Aseo adaptado<br>Pagos con tarjeta y móvil NFC</p>
+                    </div>
+                </div>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Clinica+Dental+Virginia+Garcia+Sanchez+Calle+Eras+13+Salamanca" target="_blank" class="btn btn-primary" style="margin-top: 2rem;">
+                    <span>🗺️</span> Abrir en Google Maps
+                </a>
+            </div>
+
+            <div class="map-container fade-in">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2981.1234567890123!2d-5.6600729!3d40.9698143!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd0b1234567890%3A0xfedcba0987654321!2sCalle+de+las+Eras%2C+13%2C+37005+Salamanca!5e0!3m2!1ses!2ses!4v1234567890123!5m2!1ses!2ses" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h4>Clínica Dental Virginia García Sánchez</h4>
+                <p>Tu clínica dental de confianza en Salamanca. Más de 15 años cuidando sonrisas con profesionalidad, cercanía y los mejores resultados. Especialistas en pacientes con miedo al dentista y odontopediatría.</p>
+                <div class="social-links">
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="Facebook">f</a>
+                    <a href="https://wa.me/34923100267" title="WhatsApp">💬</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p>
+                    📍 C. de las Eras, 13<br>
+                    37005 Salamanca<br>
+                    Castilla y León, España<br><br>
+                    📞 923 10 02 67<br>
+                    ✉️ info@clinicavirginiagarcia.es
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Horario</h4>
+                <p>
+                    Lunes a Viernes<br>
+                    10:00 - 20:00<br>
+                    ⚠️ Sábados y Domingos cerrados<br><br>
+                    🚨 Urgencias: Llame al teléfono
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Enlaces</h4>
+                <p>
+                    <a href="#inicio">Inicio</a><br>
+                    <a href="#clinica">La Clínica</a><br>
+                    <a href="#tratamientos">Tratamientos</a><br>
+                    <a href="#equipo">Equipo</a><br>
+                    <a href="#ubicacion">Ubicación</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Clínica Dental Virginia García Sánchez. Todos los derechos reservados. | Salamanca (Castilla y León) | Colegiada Nº [Número]</p>
+        </div>
+    </footer>
+
+    <!-- Emergency Button -->
+    <a href="tel:+34923100267" class="emergency-badge">
+        <span>🚨</span>
+        <span>Urgencia Dental</span>
+    </a>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'white';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = '2rem';
+            navLinks.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+        }
+    </script>
+</body>
+</html>
